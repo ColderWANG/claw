@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "tavily-official": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@tavily/mcp"
+      ],
+      "env": {
+        "TAVILY_API_KEY": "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"
+      }
+    }
+  },
+  "imports": []
+}

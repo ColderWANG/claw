@@ -1,0 +1,10 @@
+collections:
+  memory-root-main:
+    path: /Users/whope/.openclaw/workspace
+    pattern: MEMORY.md
+  memory-alt-main:
+    path: /Users/whope/.openclaw/workspace
+    pattern: memory.md
+  memory-dir-main:
+    path: /Users/whope/.openclaw/workspace/memory
+    pattern: "**/*.md"

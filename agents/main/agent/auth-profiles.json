@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "profiles": {
+    "xiaomi:default": {
+      "type": "api_key",
+      "provider": "xiaomi",
+      "key": "sk-cc84cj5zam0xhf4vaz4e6cngfb2w44snvpxp1mohgjabsonm"
+    },
+    "zai:default": {
+      "type": "api_key",
+      "provider": "zai",
+      "key": "24f10523606344ed818c3e17ba72ac7c.BWNtA5iD1YzUl2FI"
+    },
+    "openai:siliconflow": {
+      "type": "api_key",
+      "provider": "openai",
+      "key": "sk-kdsqqyrldxrwwgqlhurfirjnmgafiiclwyvhugkhhgxqwfnq",
+      "baseUrl": "https://api.siliconflow.cn/v1"
+    },
+    "modelstudio:default": {
+      "type": "api_key",
+      "provider": "modelstudio",
+      "key": "sk-sp-256774c43f7448bcb532736f92c90aa5"
+    }
+  },
+  "lastGood": {
+    "xiaomi": "xiaomi:default",
+    "zai": "zai:default",
+    "openai": "openai:siliconflow",
+    "modelstudio": "modelstudio:default"
+  },
+  "usageStats": {
+    "xiaomi:default": {
+      "lastUsed": 1771789379079,
+      "errorCount": 0
+    },
+    "zai:default": {
+      "lastUsed": 1772204342421,
+      "errorCount": 0
+    },
+    "modelstudio:default": {
+      "errorCount": 0,
+      "lastUsed": 1773645567055
+    }
+  }
+}

@@ -1,0 +1,174 @@
+# Ontology Schema
+# Type definitions and constraints for knowledge graph
+
+types:
+  # Agents & People
+  Person:
+    required: [name]
+    properties:
+      name: { type: string }
+      email: { type: string, optional: true }
+      phone: { type: string, optional: true }
+      notes: { type: string, optional: true }
+
+  Organization:
+    required: [name]
+    properties:
+      name: { type: string }
+      type: { type: string, optional: true }
+      members: { type: array, itemType: Person }
+
+  # Work
+  Project:
+    required: [name, status]
+    properties:
+      name: { type: string }
+      status: { type: string, enum: [active, inactive, completed, archived] }
+      goals: { type: array, itemType: string }
+      owner: { type: Person, optional: true }
+
+  Task:
+    required: [title, status]
+    properties:
+      title: { type: string }
+      status: { type: string, enum: [open, in_progress, blocked, done] }
+      due: { type: datetime, optional: true }
+      priority: { type: string, enum: [low, medium, high, critical], optional: true }
+      assignee: { type: Person, optional: true }
+      blockers: { type: array, itemType: Task }
+
+  Goal:
+    required: [description]
+    properties:
+      description: { type: string }
+      target_date: { type: datetime, optional: true }
+      metrics: { type: array, itemType: string }
+
+  # Time & Place
+  Event:
+    required: [title, start]
+    properties:
+      title: { type: string }
+      start: { type: datetime }
+      end: { type: datetime, optional: true }
+      location: { type: Location, optional: true }
+      attendees: { type: array, itemType: Person }
+      recurrence: { type: string, optional: true }
+    validate: "end >= start if end exists"
+
+  Location:
+    required: [name]
+    properties:
+      name: { type: string }
+      address: { type: string, optional: true }
+      coordinates: { type: string, optional: true }
+
+  # Information
+  Document:
+    required: [title]
+    properties:
+      title: { type: string }
+      path: { type: string, optional: true }
+      url: { type: string, optional: true }
+      summary: { type: string, optional: true }
+
+  Message:
+    required: [content, sender]
+    properties:
+      content: { type: string }
+      sender: { type: Person }
+      recipients: { type: array, itemType: Person }
+      thread: { type: Thread, optional: true }
+
+  Thread:
+    required: [subject]
+    properties:
+      subject: { type: string }
+      participants: { type: array, itemType: Person }
+      messages: { type: array, itemType: Message }
+
+  Note:
+    required: [content]
+    properties:
+      content: { type: string }
+      tags: { type: array, itemType: string }
+      refs: { type: array, itemType: string }
+
+  # Resources
+  Account:
+    required: [service, username]
+    properties:
+      service: { type: string }
+      username: { type: string }
+      credential_ref: { type: string, optional: true }
+
+  Device:
+    required: [name, type]
+    properties:
+      name: { type: string }
+      type: { type: string }
+      identifiers: { type: array, itemType: string }
+
+  Credential:
+    required: [service, secret_ref]
+    properties:
+      service: { type: string }
+      secret_ref: { type: string }
+    forbidden_properties: [password, secret, token]
+
+  # Meta
+  Action:
+    required: [type, target, timestamp]
+    properties:
+      type: { type: string }
+      target: { type: string }
+      timestamp: { type: datetime }
+      outcome: { type: string, optional: true }
+
+  Policy:
+    required: [scope, rule]
+    properties:
+      scope: { type: string }
+      rule: { type: string }
+      enforcement: { type: string, optional: true }
+
+  # Custom types for OpenClaw
+  Skill:
+    required: [name, description]
+    properties:
+      name: { type: string }
+      description: { type: string }
+      location: { type: string }
+      triggers: { type: array, itemType: string, optional: true }
+
+relations:
+  has_owner:
+    from_types: [Project, Task]
+    to_types: [Person]
+    cardinality: many_to_one
+
+  has_task:
+    from_types: [Project]
+    to_types: [Task]
+    cardinality: one_to_many
+
+  blocks:
+    from_types: [Task]
+    to_types: [Task]
+    cardinality: many_to_many
+    acyclic: true
+
+  for_event:
+    from_types: [Task]
+    to_types: [Event]
+    cardinality: many_to_one
+
+  has_skill:
+    from_types: [Person]
+    to_types: [Skill]
+    cardinality: many_to_many
+
+  prefers:
+    from_types: [Person]
+    to_types: [Skill]
+    cardinality: many_to_many

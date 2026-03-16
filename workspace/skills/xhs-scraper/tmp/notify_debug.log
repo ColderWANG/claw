@@ -1,0 +1,172 @@
+
+--- notify text [chat_id=chat:oc_d9147df77c7be71bad9040475b026d18] ---
+message: 🚀 开始任务，共识别到 1 个目标，将依次抓取（单次最多 3 条）。
+returncode: 0
+stderr: ⚠️ 文本发送失败: Your request contains an invalid request parameter, ext=invalid receive_id
+
+
+--- notify text [chat_id=chat:oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [1/1]: AI
+returncode: 0
+stderr: ⚠️ 文本发送失败: Your request contains an invalid request parameter, ext=invalid receive_id
+
+
+--- notify text [chat_id=chat:oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [1/1] 抓取完成：扫描 3 条，命中 3 条，去重跳过 0 条。
+returncode: 0
+stderr: ⚠️ 文本发送失败: Your request contains an invalid request parameter, ext=invalid receive_id
+
+
+--- notify text [chat_id=chat:oc_d9147df77c7be71bad9040475b026d18] ---
+message: 📊 小红书抓取任务完成，数据同步到飞书表格中，请稍等
+
+总目标数：1
+成功：1 | 失败：0
+累积扫描笔记：3 条
+累积命中笔记：3 条
+累积去重跳过：0 条
+
+returncode: 0
+stderr: ⚠️ 文本发送失败: Your request contains an invalid request parameter, ext=invalid receive_id
+
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: 🚀 开始任务，共识别到 1 个目标，将依次抓取（单次最多 3 条）。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [1/1]: CPU
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [1/1] 抓取完成：扫描 3 条，命中 3 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: 📊 小红书抓取任务完成，数据同步到飞书表格中，请稍等
+
+总目标数：1
+成功：1 | 失败：0
+累积扫描笔记：3 条
+累积命中笔记：3 条
+累积去重跳过：0 条
+
+status: OK
+
+--- notify text [open_id=ou_1e4ccdb0fe36cea821485340ef1c8aba] ---
+message: 🚀 开始任务，共识别到 1 个目标，将依次抓取（单次最多 3 条）。
+status: OK
+
+--- notify text [open_id=ou_1e4ccdb0fe36cea821485340ef1c8aba] ---
+message: ▶️ 正在抓取 [1/1]: CPU
+status: OK
+
+--- notify text [open_id=ou_1e4ccdb0fe36cea821485340ef1c8aba] ---
+message: ✅ [1/1] 抓取完成：扫描 6 条，命中 3 条，去重跳过 0 条。
+status: OK
+
+--- notify text [open_id=ou_1e4ccdb0fe36cea821485340ef1c8aba] ---
+message: 📊 小红书抓取任务完成，数据同步到飞书表格中，请稍等
+
+总目标数：1
+成功：1 | 失败：0
+累积扫描笔记：6 条
+累积命中笔记：3 条
+累积去重跳过：0 条
+
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: 🚀 开始任务，共识别到 10 个目标，将依次抓取（单次最多 10 条）。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [1/10]: https://www.xiaohongshu.com/user/profile/60f6d818000000000101e340
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [1/10] 抓取完成：扫描 10 条，命中 10 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [2/10]: https://www.xiaohongshu.com/user/profile/544b5eb6d6e4a9263cadd339
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [2/10] 抓取完成：扫描 10 条，命中 10 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [3/10]: https://www.xiaohongshu.com/user/profile/5d8d943e000000000101aaa2
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ❌ [3/10] 抓取失败：login required before scraping
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [4/10]: https://www.xiaohongshu.com/user/profile/676b523300000000150059cc
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [4/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [5/10]: https://www.xiaohongshu.com/user/profile/63304de6000000002303a52c
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [5/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [6/10]: https://www.xiaohongshu.com/user/profile/67fe7789000000000e01e10a
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [6/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [7/10]: https://www.xiaohongshu.com/user/profile/5f4836200000000001004015
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ❌ [7/10] 抓取失败：login required before scraping
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [8/10]: https://www.xiaohongshu.com/user/profile/697a9ac00000000021009346
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [8/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [9/10]: https://www.xiaohongshu.com/user/profile/69295ebe00000000370024d2
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [9/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ▶️ 正在抓取 [10/10]: https://www.xiaohongshu.com/user/profile/6931119c00000000370058b0
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: ✅ [10/10] 抓取完成：扫描 0 条，命中 0 条，去重跳过 0 条。
+status: OK
+
+--- notify text [chat_id=oc_d9147df77c7be71bad9040475b026d18] ---
+message: 📊 小红书抓取任务完成，数据同步到飞书表格中，请稍等
+
+总目标数：10
+成功：8 | 失败：2
+累积扫描笔记：20 条
+累积命中笔记：20 条
+累积去重跳过：0 条
+
+status: OK

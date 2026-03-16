@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "deviceId": "0e080641a7b1eff7aba3fe8895b186bcde35bab39580abb7f5ca06ecd970e7b1",
+  "tokens": {
+    "operator": {
+      "token": "skaNX8YuTc3XvWoeI4QBWVBisxSu_pjBoM1Jj0GG2Ds",
+      "role": "operator",
+      "scopes": [
+        "operator.admin",
+        "operator.approvals",
+        "operator.pairing",
+        "operator.read",
+        "operator.write"
+      ],
+      "updatedAtMs": 1773636896768
+    }
+  }
+}

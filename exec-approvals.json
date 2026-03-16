@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/Users/whope/.openclaw/exec-approvals.sock",
+    "token": "9Jo9uA7G2f88EDF110WthfCigpAjGkeg"
+  },
+  "defaults": {},
+  "agents": {}
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openclaw skills:*)",
+      "Bash(openclaw agent:*)",
+      "Bash(openclaw agents:*)",
+      "Bash(mcporter call:*)",
+      "Bash(/opt/homebrew/Caskroom/miniconda/base/envs/claw/bin/python:*)",
+      "Bash(conda run:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(lsof:*)",
+      "Bash(ps:*)"
+    ]
+  }
+}

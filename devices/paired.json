@@ -1,0 +1,159 @@
+{
+  "10c4d49d4c75ce8ebdec8557de971aa17f6f66e71872133b93c62f72b6101756": {
+    "deviceId": "10c4d49d4c75ce8ebdec8557de971aa17f6f66e71872133b93c62f72b6101756",
+    "publicKey": "y_KDRHJi_V2piE-CFZ5xbIg93K1q9pJX0XzT167GT_M",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "7t1NjomZha5GPGIQwNRrznxPzP5jihLuuk8OVHUE_EA",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1771788947450,
+        "rotatedAtMs": 1773538930006,
+        "lastUsedAtMs": 1771826192922
+      }
+    },
+    "createdAtMs": 1771788947450,
+    "approvedAtMs": 1771788947450
+  },
+  "0e080641a7b1eff7aba3fe8895b186bcde35bab39580abb7f5ca06ecd970e7b1": {
+    "deviceId": "0e080641a7b1eff7aba3fe8895b186bcde35bab39580abb7f5ca06ecd970e7b1",
+    "publicKey": "wp8vUqw5Tpmm2OeyWMJq_lmXVbt2KHAF7gjX8fBtDOM",
+    "platform": "darwin",
+    "clientId": "gateway-client",
+    "clientMode": "ui",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing",
+      "operator.read",
+      "operator.write"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "skaNX8YuTc3XvWoeI4QBWVBisxSu_pjBoM1Jj0GG2Ds",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1771815521555,
+        "rotatedAtMs": 1773538904658
+      }
+    },
+    "createdAtMs": 1771815521555,
+    "approvedAtMs": 1771815521555,
+    "displayName": "openclaw-tui"
+  },
+  "5f89c3fbe035bfe8a0ae6162525317f28465a46d4f43db22c3eed376871cce53": {
+    "deviceId": "5f89c3fbe035bfe8a0ae6162525317f28465a46d4f43db22c3eed376871cce53",
+    "publicKey": "QlbcKTPx6p9tFuVzomFtg_5v_uUYSVJE4IPhRGbG3ZQ",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "BrxrB32WPJz2-wC2gfpci1wTczdnJAmtXy0CZW_Bc8w",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1771825573798,
+        "rotatedAtMs": 1773538927148,
+        "lastUsedAtMs": 1773401785232
+      }
+    },
+    "createdAtMs": 1771825573798,
+    "approvedAtMs": 1771825573798
+  },
+  "784c961a265180908a83a76858131117a9279490927578659f2a275de0cb8b38": {
+    "deviceId": "784c961a265180908a83a76858131117a9279490927578659f2a275de0cb8b38",
+    "publicKey": "GUpX8Lim0yr5_fsFRdokYWQy2372bCE-3ykMjDAfHm0",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "sqzpgJQqos7Xzvnv6nlKCSTaUmlWCZbSN7t2xki10Os",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1772986665679,
+        "rotatedAtMs": 1773538924268
+      }
+    },
+    "createdAtMs": 1772986665679,
+    "approvedAtMs": 1772986665679
+  }
+}

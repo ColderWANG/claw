@@ -1,0 +1,6 @@
+2026/03/16-11:10:16.314 c703de Reusing MANIFEST /Users/whope/.openclaw/workspace/skills/xhs-scraper/chrome-profile/Default/Local Storage/leveldb/MANIFEST-000001
+2026/03/16-11:10:16.316 c703de Recovering log #8
+2026/03/16-11:10:16.317 c703de Reusing old log /Users/whope/.openclaw/workspace/skills/xhs-scraper/chrome-profile/Default/Local Storage/leveldb/000008.log 
+2026/03/16-11:13:16.422 c703de Level-0 table #11: started
+2026/03/16-11:13:16.427 c703de Level-0 table #11: 24322 bytes OK
+2026/03/16-11:13:16.429 c703de Delete type=0 #8
