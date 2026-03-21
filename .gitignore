@@ -1,0 +1,14 @@
+# Chrome 浏览器 profile（登录态数据）
+workspace/skills/xhs-scraper/chrome-profile/
+
+# 运行时临时文件
+workspace/skills/xhs-scraper/scripts/tmp/
+
+# Python 缓存
+workspace/skills/xhs-scraper/scripts/__pycache__/
+
+# 环境配置（含敏感凭证）
+workspace/skills/xhs-scraper/.env
+
+# macOS
+.DS_Store
