@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.13",
-    "lastTouchedAt": "2026-03-15T15:10:43.673Z"
+    "lastTouchedAt": "2026-03-15T15:11:01.593Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-15T13:47:13.126Z",
@@ -228,7 +228,7 @@
         "id": "main",
         "model": "modelstudio/qwen3.5-plus",
         "tools": {
-          "profile": "messaging",
+          "profile": "full",
           "alsoAllow": [
             "read",
             "write",

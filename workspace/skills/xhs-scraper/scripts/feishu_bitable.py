@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""
-飞书多维表格 API 封装模块。
-
-功能：
-1. 获取 tenant_access_token
-2. 读取表格字段信息
-3. 批量创建/更新记录
-4. CSV 数据同步到多维表格
-
-环境变量：
-    FEISHU_APP_ID - 飞书应用 ID（默认从 skill 根目录 `.env` 加载）
-    FEISHU_APP_SECRET - 飞书应用密钥（默认从 skill 根目录 `.env` 加载）
-"""
+"""飞书多维表格 API 封装模块。"""
 
 import csv
 import json
@@ -25,11 +13,13 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from env_loader import load_skill_env
+from http_client import http_request as _http_request
+from log_config import setup_logger
+from tmp_manager import ATTACHMENT_DIR as ATTACHMENT_TMP_DIR
+from tmp_manager import TMP_DIR, cleanup_attachments
 
-load_skill_env()
+logger = setup_logger("feishu")
 
-# 飞书 API 基础地址
 FEISHU_API_BASE = "https://open.feishu.cn/open-apis"
 
 # 字段类型映射（Bitable 字段类型 ID）
@@ -40,9 +30,6 @@ FIELD_TYPE_MULTI_SELECT = 4
 FIELD_TYPE_DATETIME = 5
 FIELD_TYPE_URL = 15
 FIELD_TYPE_ATTACHMENT = 17  # 附件/图片字段
-
-TMP_DIR = Path(__file__).resolve().parent / "tmp"
-ATTACHMENT_TMP_DIR = TMP_DIR / "bitable_attachments"
 
 # 飞书单选/多选选项颜色索引，循环使用即可。
 OPTION_COLOR_POOL = list(range(54))
@@ -280,7 +267,7 @@ def _upload_bitable_image(token: str, app_token: str, image_path: Path, max_retr
         except Exception as exc:
             last_err = exc
             
-        print(f"Warning: upload image '{image_path.name}' failed on attempt {attempt+1}/{max_retries}. Retrying... Error: {last_err}")
+        logger.warning("图片上传失败 '%s' (attempt %d/%d): %s", image_path.name, attempt + 1, max_retries, last_err)
         if attempt < max_retries - 1:
             time.sleep(2 ** attempt)  # 1s, 2s 延迟
             
@@ -301,65 +288,7 @@ def _build_attachment_cell(token: str, app_token: str, image_urls: list[str], no
     return attachments
 
 
-def _http_request(
-    url: str,
-    method: str = "GET",
-    headers: Optional[dict] = None,
-    data: Optional[dict] = None,
-    timeout: int = 30
-) -> dict:
-    """发送 HTTP 请求并返回 JSON 响应。"""
-    req_headers = headers or {}
-    
-    if data is not None:
-        req_data = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        req_headers["Content-Type"] = "application/json"
-    else:
-        req_data = None
-    
-    req = Request(
-        url,
-        data=req_data,
-        headers=req_headers,
-        method=method,
-    )
-    
-    try:
-        with urlopen(req, timeout=timeout) as resp:
-            text = resp.read().decode("utf-8", errors="ignore")
-            return json.loads(text)
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"HTTP {exc.code}: {body[:500]}") from exc
 
-def get_tenant_access_token(app_id: Optional[str] = None, app_secret: Optional[str] = None) -> str:
-    """获取飞书 tenant_access_token。
-    
-    Args:
-        app_id: 飞书应用 ID，默认从环境变量 FEISHU_APP_ID 读取
-        app_secret: 飞书应用密钥，默认从环境变量 FEISHU_APP_SECRET 读取
-    
-    Returns:
-        tenant_access_token
-    
-    Raises:
-        RuntimeError: 获取失败
-    """
-    app_id = app_id or os.environ.get("FEISHU_APP_ID")
-    app_secret = app_secret or os.environ.get("FEISHU_APP_SECRET")
-
-    if not app_id or not app_secret:
-        raise RuntimeError("Missing FEISHU_APP_ID or FEISHU_APP_SECRET in environment or skill .env")
-    
-    url = f"{FEISHU_API_BASE}/auth/v3/tenant_access_token/internal"
-    data = {"app_id": app_id, "app_secret": app_secret}
-    
-    response = _http_request(url, method="POST", data=data)
-    
-    if response.get("code") != 0:
-        raise RuntimeError(f"Failed to get token: {response.get('msg')}")
-    
-    return response["tenant_access_token"]
 
 
 def list_bitable_fields(app_token: str, table_id: str, token: Optional[str] = None) -> list[dict]:
@@ -578,6 +507,7 @@ def sync_csv_to_bitable(
     clear_existing: bool = False,
     token: Optional[str] = None,
     batch_size: int = 10,
+    skip_images: bool = False,
 ) -> dict:
     """将 CSV 数据同步到飞书多维表格。
     
@@ -643,6 +573,9 @@ def sync_csv_to_bitable(
                 field_type = int((active_field_names.get(bitable_field) or {}).get("type") or FIELD_TYPE_TEXT)
 
                 if csv_col == "笔记图片":
+                    if skip_images:
+                        # 跳过图片上传，不写入该字段
+                        continue
                     image_urls = _parse_json_array_text(text_value)
                     if image_urls:
                         attachments = _build_attachment_cell(token, app_token, image_urls, note_index)
@@ -672,7 +605,7 @@ def sync_csv_to_bitable(
     total_rows = len(csv_rows)
     for i in range(0, total_rows, batch_size):
         chunk_rows = csv_rows[i:i + batch_size]
-        print(f"Building and syncing batch {i//batch_size + 1}/{(total_rows + batch_size - 1)//batch_size} (rows {i+1} to {min(i+batch_size, total_rows)})...")
+        logger.info("构建并同步批次 %d/%d (行 %d 到 %d)...", i // batch_size + 1, (total_rows + batch_size - 1) // batch_size, i + 1, min(i + batch_size, total_rows))
         records = _build_records_for_chunk(field_names, resolved_mapping, chunk_rows, i + 1)
         
         try:
@@ -697,7 +630,9 @@ def sync_csv_to_bitable(
             result = create_bitable_records(app_token, table_id, records, token)
             total_created += result["created_count"]
             
-    print(f"All batches finished. Total synced records: {total_created}/{total_rows}")
+    # 同步完成后清理临时附件图片
+    cleanup_attachments()
+    logger.info("全部批次完成。已同步记录: %d/%d", total_created, total_rows)
     
     return {
         "success": True,
@@ -778,9 +713,9 @@ def ensure_bitable_fields(
                     if _update_bitable_field(str(existing_field.get("field_id") or existing_field.get("id") or ""), field_name, update_definition):
                         updated.append(field_name)
                     else:
-                        print(f"Warning: Failed to update field '{field_name}'")
+                        logger.warning("更新字段 '%s' 失败", field_name)
                 except Exception as e:
-                    print(f"Warning: Failed to update field '{field_name}': {e}")
+                    logger.warning("更新字段 '%s' 失败: %s", field_name, e)
             else:
                 skipped.append(field_name)
             continue
@@ -797,9 +732,9 @@ def ensure_bitable_fields(
             if response.get("code") == 0:
                 created.append(field_name)
             else:
-                print(f"Warning: Failed to create field '{field_name}': {response.get('msg')}")
+                logger.warning("创建字段 '%s' 失败: %s", field_name, response.get('msg'))
         except Exception as e:
-            print(f"Warning: Failed to create field '{field_name}': {e}")
+            logger.warning("创建字段 '%s' 失败: %s", field_name, e)
     
     return {
         "success": True,
@@ -828,42 +763,70 @@ XHS_FIELD_DEFINITIONS = {
 IMAGE_FIELD_NAME = "笔记图片"
 
 
+def _send_notify(receive_id: str, id_type: str, message: str, app_id: str = "", app_secret: str = "") -> None:
+    """发送飞书文本通知。"""
+    try:
+        from notify import send_text
+        send_text(receive_id, message, id_type=id_type, app_id=app_id, app_secret=app_secret)
+    except Exception as e:
+        logger.warning("通知发送失败: %s", e)
+
+
+
+def get_tenant_access_token(app_id: str = "", app_secret: str = "") -> str:
+    """获取飞书 tenant_access_token。"""
+    if not app_id or not app_secret:
+        raise RuntimeError("Missing feishu app_id or app_secret")
+    url = f"{FEISHU_API_BASE}/auth/v3/tenant_access_token/internal"
+    resp = _http_request(url, method="POST", data={"app_id": app_id, "app_secret": app_secret}, max_retries=3)
+    if resp.get("code") != 0:
+        raise RuntimeError(f"get token failed: {resp.get('msg')}")
+    return resp["tenant_access_token"]
+
+
 if __name__ == "__main__":
-    # 测试代码
     import sys
-    
-    if len(sys.argv) < 2:
-        print("Usage: python feishu_bitable.py <command> [args]")
-        print("Commands: test, sync, fields")
-        sys.exit(1)
-    
-    cmd = sys.argv[1]
-    
+    import argparse
+
+    parser = argparse.ArgumentParser(description="飞书多维表格工具")
+    parser.add_argument("command", choices=["sync", "fields", "test"])
+    parser.add_argument("args", nargs="*")
+    parser.add_argument("--feishu-app-id", default="", help="飞书 App ID")
+    parser.add_argument("--feishu-app-secret", default="", help="飞书 App Secret")
+    parser.add_argument("--batch-size", type=int, default=10)
+    parser.add_argument("--skip-images", action="store_true")
+    parser.add_argument("--notify-receive-id", default="")
+    parser.add_argument("--notify-id-type", default="chat_id")
+    parser.add_argument("--csv-index", default="")
+    parser.add_argument("--csv-total", default="")
+    opts = parser.parse_args()
+
+    cmd = opts.command
+    app_id = opts.feishu_app_id
+    app_secret = opts.feishu_app_secret
+
     if cmd == "test":
-        # 测试获取 token
-        try:
-            token = get_tenant_access_token()
-            print(f"Token obtained: {token[:20]}...")
-        except Exception as e:
-            print(f"Error: {e}")
-    
-    elif cmd == "fields" and len(sys.argv) >= 4:
-        # 列出字段
-        app_token, table_id = sys.argv[2], sys.argv[3]
-        fields = list_bitable_fields(app_token, table_id)
-        for f in fields:
+        token = get_tenant_access_token(app_id, app_secret)
+        print(f"Token: {token[:20]}...")
+
+    elif cmd == "fields" and len(opts.args) >= 2:
+        token = get_tenant_access_token(app_id, app_secret)
+        for f in list_bitable_fields(opts.args[0], opts.args[1], token):
             print(f"{f['field_name']} (type={f['type']})")
-    
-    elif cmd == "sync" and len(sys.argv) >= 5:
-        # 同步 CSV
-        csv_path, app_token, table_id = sys.argv[2], sys.argv[3], sys.argv[4]
-        batch_size = 10
-        if "--batch-size" in sys.argv:
-            idx = sys.argv.index("--batch-size")
-            if idx + 1 < len(sys.argv):
-                try:
-                    batch_size = int(sys.argv[idx + 1])
-                except ValueError:
-                    pass
-        result = sync_csv_to_bitable(csv_path, app_token, table_id, batch_size=batch_size)
+
+    elif cmd == "sync" and len(opts.args) >= 3:
+        csv_path, app_token, table_id = opts.args[0], opts.args[1], opts.args[2]
+        token = get_tenant_access_token(app_id, app_secret)
+        result = sync_csv_to_bitable(csv_path, app_token, table_id, batch_size=opts.batch_size, skip_images=opts.skip_images, token=token)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+
+        if opts.notify_receive_id and result.get("success"):
+            synced = result.get("synced_count", 0)
+            total_rows = result.get("total_count", 0)
+            if opts.csv_index and opts.csv_total:
+                msg = f"📋 [{opts.csv_index}/{opts.csv_total}] CSV 同步完成：成功同步 {synced}/{total_rows} 条记录到飞书多维表格。"
+            else:
+                msg = f"📋 CSV 同步完成：成功同步 {synced}/{total_rows} 条记录到飞书多维表格。"
+            _send_notify(opts.notify_receive_id, opts.notify_id_type, msg, app_id=app_id, app_secret=app_secret)
+    else:
+        parser.print_help()

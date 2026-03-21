@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.13",
-    "lastTouchedAt": "2026-03-15T15:11:01.593Z"
+    "lastTouchedAt": "2026-03-16T15:22:31.530Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-15T13:47:13.126Z",
@@ -22,7 +22,7 @@
     "providers": {
       "grok": {
         "baseUrl": "https://stephecurry.asia/v1",
-        "apiKey": "sk-sQyzaAXUSPAhwq3SUXehThqbzuUuPzhYdKrT4L0k6cJig9XR",
+        "apiKey": "sk-Z1qjfbojZI4kWpj7MQNHSy7lMh6ctxsnacwTraDZzJ9dhYiL",
         "api": "openai-completions",
         "models": [
           {
@@ -255,7 +255,8 @@
           "feishu-drive",
           "feishu-perm",
           "feishu-wiki",
-          "clawhub"
+          "clawhub",
+          "xhs-note-creator"
         ],
         "tools": {
           "profile": "messaging",
@@ -284,7 +285,7 @@
         "enabled": true,
         "provider": "grok",
         "grok": {
-          "apiKey": "sk-sQyzaAXUSPAhwq3SUXehThqbzuUuPzhYdKrT4L0k6cJig9XR",
+          "apiKey": "sk-Z1qjfbojZI4kWpj7MQNHSy7lMh6ctxsnacwTraDZzJ9dhYiL",
           "model": "grok-4.20-beta"
         }
       }

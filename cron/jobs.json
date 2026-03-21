@@ -8,7 +8,7 @@
       "name": "每日记忆整理",
       "enabled": true,
       "createdAtMs": 1773425960683,
-      "updatedAtMs": 1773586982882,
+      "updatedAtMs": 1774018998976,
       "schedule": {
         "kind": "cron",
         "expr": "0 23 * * *",
@@ -21,11 +21,11 @@
         "text": "📅 每日记忆整理时间！请按以下步骤执行：\n\n## 1. Daily Log 整理\n- 检查 memory/YYYY-MM-DD.md (今天的日期)，补充遗漏的活动和决策\n- 如果今天还没有 daily log，创建一个\n\n## 2. 学习经验提炼\n- 检查 .learnings/ERRORS.md 中的 Promotion Candidates 部分\n- 对于复现 >= 3 次的错误，提炼为可操作的经验写入 .learnings/LEARNINGS.md\n- 有价值的经验 promote 到 SOUL.md / AGENTS.md / TOOLS.md\n\n## 3. 长期记忆更新\n- 将今日重要决策和发现写入 MEMORY.md\n- 确保 MEMORY.md 不超过 150 行，精简过期信息\n\n## 4. SESSION-STATE.md 清理\n- 清除过时的当前任务和待办\n- 保留仍然有效的上下文\n\n## 5. 向量索引更新\n- 如有 memory_search 工具，执行 reindex 刷新 LanceDB 索引"
       },
       "state": {
-        "nextRunAtMs": 1773673200000,
-        "lastRunAtMs": 1773586800036,
+        "nextRunAtMs": 1774105200000,
+        "lastRunAtMs": 1774018800105,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 182846,
+        "lastDurationMs": 198871,
         "lastDeliveryStatus": "not-requested",
         "consecutiveErrors": 0
       }
@@ -37,7 +37,7 @@
       "name": "sync-skills-to-ontology",
       "enabled": true,
       "createdAtMs": 1773485113954,
-      "updatedAtMs": 1773597621166,
+      "updatedAtMs": 1774029614865,
       "schedule": {
         "kind": "cron",
         "expr": "0 2 * * *",
@@ -54,11 +54,11 @@
         "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1773684000000,
-        "lastRunAtMs": 1773597600086,
+        "nextRunAtMs": 1774116000000,
+        "lastRunAtMs": 1774029600084,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 21080,
+        "lastDurationMs": 14781,
         "lastDelivered": false,
         "lastDeliveryStatus": "not-delivered",
         "consecutiveErrors": 0
@@ -69,7 +69,7 @@
       "name": "learnings-maintenance",
       "enabled": true,
       "createdAtMs": 1773502849523,
-      "updatedAtMs": 1773612028885,
+      "updatedAtMs": 1774044037220,
       "schedule": {
         "kind": "cron",
         "expr": "0 6 * * *",
@@ -87,14 +87,14 @@
         "channel": "last"
       },
       "state": {
-        "nextRunAtMs": 1773698400000,
-        "lastRunAtMs": 1773612000066,
+        "nextRunAtMs": 1774130400000,
+        "lastRunAtMs": 1774044000287,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 28819,
-        "lastDelivered": false,
+        "lastDurationMs": 36933,
         "lastDeliveryStatus": "not-delivered",
-        "consecutiveErrors": 0
+        "consecutiveErrors": 0,
+        "lastDelivered": false
       }
     },
     {

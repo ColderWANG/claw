@@ -2071,3 +2071,287 @@ Command not found
 2026-03-16T15:17:51.550+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
 2026-03-16T15:17:51.552+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
 2026-03-16T15:19:27.358+08:00 [feishu] streaming start failed: Error: Create card request failed with HTTP 400
+2026-03-16T23:00:00.455+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:00:11.372+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/memory/2026-03-16.md'
+2026-03-16T23:01:59.627+08:00 [tools] edit failed: Could not find the exact text in /Users/whope/.openclaw/workspace/.learnings/ERRORS.md. The old text must match exactly including all whitespace and newlines.
+2026-03-16T23:02:12.320+08:00 [tools] edit failed: Could not find the exact text in /Users/whope/.openclaw/workspace/.learnings/ERRORS.md. The old text must match exactly including all whitespace and newlines.
+(node:37076) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-16T23:10:15.569+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-16T23:12:02.054+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:12:02.055+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:12:04.271+08:00 [tools] exec failed: env: node: No such file or directory
+
+Command not found
+2026-03-16T23:12:06.346+08:00 [tools] exec failed: zsh:1: no such file or directory: ./bin/openclaw
+
+Command not found
+2026-03-16T23:12:10.956+08:00 [tools] exec failed: env: node: No such file or directory
+
+Command not found
+2026-03-16T23:12:13.852+08:00 [tools] exec failed: zsh:1: command not found: node
+
+Command not found
+2026-03-16T23:13:53.489+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:13:53.492+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:16:06.569+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:16:06.571+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:16:52.037+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:16:59.714+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:17:29.714+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:17:29.716+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:18:01.820+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:18:01.821+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:19:29.772+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:19:29.774+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:22:31.535+08:00 Config overwrite: /Users/whope/.openclaw/openclaw.json (sha256 bb8515e79d5dd78f3d57c5c5e4eea45fa0be5b766286409c133a8102f41ef6ab -> ed2872981e57edd3942cbdac436080b94ee8158bf9dceb6bfa0dc3500c57ab26, backup=/Users/whope/.openclaw/openclaw.json.bak)
+2026-03-16T23:23:19.802+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:23:19.805+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:24:20.909+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:24:45.308+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:24:45.313+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:25:40.696+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:25:53.935+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/skills/xhs-scraper/config.env'
+2026-03-16T23:35:40.720+08:00 [agent/embedded] embedded run timeout: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb sessionId=8f5620cd-f09b-4533-a4c3-ad18b902140b timeoutMs=600000
+2026-03-16T23:36:10.771+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-16T23:36:10.782+08:00 [agent/embedded] embedded run failover decision: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-16T23:36:10.794+08:00 [diagnostic] lane task error: lane=main durationMs=630100 error="FailoverError: LLM request timed out."
+2026-03-16T23:36:10.798+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba durationMs=630107 error="FailoverError: LLM request timed out."
+2026-03-16T23:36:10.808+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-16T23:36:10.852+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:46:10.890+08:00 [agent/embedded] embedded run timeout: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb sessionId=8f5620cd-f09b-4533-a4c3-ad18b902140b timeoutMs=600000
+2026-03-16T23:46:40.937+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-16T23:46:40.941+08:00 [agent/embedded] embedded run failover decision: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3-max-2026-01-23 profile=sha256:8ce8392169d2
+2026-03-16T23:46:40.943+08:00 [diagnostic] lane task error: lane=main durationMs=630125 error="FailoverError: LLM request timed out."
+2026-03-16T23:46:40.946+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba durationMs=630129 error="FailoverError: LLM request timed out."
+2026-03-16T23:46:40.954+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=unknown next=modelstudio/qwen3-coder-next
+2026-03-16T23:46:41.006+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:56:41.057+08:00 [agent/embedded] embedded run timeout: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb sessionId=8f5620cd-f09b-4533-a4c3-ad18b902140b timeoutMs=600000
+2026-03-16T23:57:11.093+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-16T23:57:11.101+08:00 [agent/embedded] embedded run failover decision: runId=74cba681-0816-47d8-91c7-8e5f4d795fbb stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3-coder-next profile=sha256:8ce8392169d2
+2026-03-16T23:57:11.107+08:00 [diagnostic] lane task error: lane=main durationMs=630141 error="FailoverError: LLM request timed out."
+2026-03-16T23:57:11.112+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba durationMs=630148 error="FailoverError: LLM request timed out."
+2026-03-16T23:57:11.119+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-next reason=unknown next=modelstudio/qwen3-coder-plus
+2026-03-16T23:57:11.160+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-16T23:58:37.786+08:00 [model-fallback/decision] model fallback decision: decision=candidate_succeeded requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-plus reason=unknown next=none
+2026-03-17T00:24:42.724+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:24:50.657+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:24:54.608+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:25:00.522+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:25:06.862+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/memory/2026-03-17.md'
+2026-03-17T00:25:18.430+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:31:09.844+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:31:09.849+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:35:18.452+08:00 [agent/embedded] embedded run timeout: runId=065537ea-3b0e-4ef6-83b8-ddb1b6bc3d59 sessionId=55dd96b6-5705-4c86-936c-3d9d44a7ccb0 timeoutMs=600000
+2026-03-17T00:35:48.481+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-17T00:35:48.489+08:00 [agent/embedded] embedded run failover decision: runId=065537ea-3b0e-4ef6-83b8-ddb1b6bc3d59 stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-17T00:35:48.495+08:00 [diagnostic] lane task error: lane=main durationMs=630076 error="FailoverError: LLM request timed out."
+2026-03-17T00:35:48.499+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18 durationMs=630082 error="FailoverError: LLM request timed out."
+2026-03-17T00:35:48.511+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-17T00:35:48.536+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:45:48.562+08:00 [agent/embedded] embedded run timeout: runId=065537ea-3b0e-4ef6-83b8-ddb1b6bc3d59 sessionId=55dd96b6-5705-4c86-936c-3d9d44a7ccb0 timeoutMs=600000
+2026-03-17T00:46:09.052+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-17T00:46:09.057+08:00 [agent/embedded] embedded run failover decision: runId=065537ea-3b0e-4ef6-83b8-ddb1b6bc3d59 stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3-max-2026-01-23 profile=sha256:8ce8392169d2
+2026-03-17T00:46:09.067+08:00 [diagnostic] lane task error: lane=main durationMs=620544 error="FailoverError: LLM request timed out."
+2026-03-17T00:46:09.071+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18 durationMs=620555 error="FailoverError: LLM request timed out."
+2026-03-17T00:46:09.076+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=unknown next=modelstudio/qwen3-coder-next
+2026-03-17T00:46:09.103+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:46:20.056+08:00 [model-fallback/decision] model fallback decision: decision=candidate_succeeded requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-next reason=unknown next=none
+2026-03-17T00:47:01.341+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T00:53:36.508+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T01:26:48.538+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T02:00:00.185+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T06:00:00.181+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T06:01:00.157+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-17T06:01:00.162+08:00 [agent/embedded] embedded run failover decision: runId=bc0e63a2-896c-4451-9a62-281f070e12bb stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-17T06:01:00.165+08:00 [diagnostic] lane task error: lane=nested durationMs=60013 error="FailoverError: LLM request timed out."
+2026-03-17T06:01:00.169+08:00 [diagnostic] lane task error: lane=session:agent:main:cron:04d50676-b4c1-4833-b562-f151a9225cad durationMs=60018 error="FailoverError: LLM request timed out."
+2026-03-17T06:01:00.175+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-17T06:01:00.179+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=timeout next=modelstudio/qwen3-coder-next
+2026-03-17T06:01:00.182+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-next reason=timeout next=modelstudio/qwen3-coder-plus
+2026-03-17T06:01:00.184+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-plus reason=timeout next=modelstudio/MiniMax-M2.5
+2026-03-17T06:01:00.187+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/MiniMax-M2.5 reason=timeout next=modelstudio/glm-5
+2026-03-17T06:01:00.189+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/glm-5 reason=timeout next=modelstudio/glm-4.7
+2026-03-17T06:01:00.192+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/glm-4.7 reason=timeout next=modelstudio/kimi-k2.5
+2026-03-17T06:01:00.194+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/kimi-k2.5 reason=timeout next=none
+2026-03-17T08:28:49.951+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T08:28:54.967+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T08:28:54.970+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T20:32:39.011+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T23:00:00.932+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-17T23:04:54.308+08:00 [tools] edit failed: Could not find the exact text in /Users/whope/.openclaw/workspace/.learnings/ERRORS.md. The old text must match exactly including all whitespace and newlines.
+2026-03-17T23:05:26.860+08:00 [tools] edit failed: Could not find the exact text in /Users/whope/.openclaw/workspace/.learnings/ERRORS.md. The old text must match exactly including all whitespace and newlines.
+2026-03-17T23:05:59.588+08:00 [tools] edit failed: Could not find the exact text in /Users/whope/.openclaw/workspace/.learnings/ERRORS.md. The old text must match exactly including all whitespace and newlines.
+2026-03-18T02:00:00.265+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T06:00:00.212+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T06:01:00.211+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-18T06:01:00.214+08:00 [agent/embedded] embedded run failover decision: runId=b2c95326-12ad-4c96-bf15-efb7aab326cd stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-18T06:01:00.216+08:00 [diagnostic] lane task error: lane=nested durationMs=60050 error="FailoverError: LLM request timed out."
+2026-03-18T06:01:00.220+08:00 [diagnostic] lane task error: lane=session:agent:main:cron:04d50676-b4c1-4833-b562-f151a9225cad durationMs=60053 error="FailoverError: LLM request timed out."
+2026-03-18T06:01:00.225+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-18T06:01:00.230+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=timeout next=modelstudio/qwen3-coder-next
+2026-03-18T06:01:00.232+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-next reason=timeout next=modelstudio/qwen3-coder-plus
+2026-03-18T06:01:00.238+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-plus reason=timeout next=modelstudio/MiniMax-M2.5
+2026-03-18T06:01:00.241+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/MiniMax-M2.5 reason=timeout next=modelstudio/glm-5
+2026-03-18T06:01:00.243+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/glm-5 reason=timeout next=modelstudio/glm-4.7
+2026-03-18T06:01:00.245+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/glm-4.7 reason=timeout next=modelstudio/kimi-k2.5
+2026-03-18T06:01:00.249+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/kimi-k2.5 reason=timeout next=none
+2026-03-18T12:29:12.417+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T12:29:31.655+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+2026-03-18T12:50:22.126+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T15:54:27.902+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T17:11:48.195+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T17:12:06.407+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+2026-03-18T17:12:30.149+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T17:12:45.194+08:00 [agent/embedded] embedded run timeout: runId=slug-gen-1773825150045 sessionId=slug-generator-1773825150045 timeoutMs=15000
+2026-03-18T17:12:45.257+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-18T17:12:45.265+08:00 [agent/embedded] embedded run failover decision: runId=slug-gen-1773825150045 stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-18T17:12:45.269+08:00 [diagnostic] lane task error: lane=main durationMs=15218 error="FailoverError: LLM request timed out."
+2026-03-18T17:12:45.275+08:00 [diagnostic] lane task error: lane=session:temp:slug-generator durationMs=15224 error="FailoverError: LLM request timed out."
+2026-03-18T17:12:45.282+08:00 [llm-slug-generator] Failed to generate slug: FailoverError: LLM request timed out.
+    at file:///opt/homebrew/lib/node_modules/openclaw/dist/model-selection-CU2b7bN6.js:111572:13
+    at file:///opt/homebrew/lib/node_modules/openclaw/dist/model-selection-CU2b7bN6.js:58725:22
+2026-03-18T17:12:55.824+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T17:13:06.315+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/memory/2026-03-18.md'
+2026-03-18T17:13:22.191+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+(node:7520) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-18T21:54:55.367+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-18T21:55:05.393+08:00 [feishu] feishu[article]: bot info probe timed out after 10000ms; continuing startup
+2026-03-18T21:56:36.762+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T21:56:53.949+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+2026-03-18T21:57:15.407+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T21:57:25.690+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T21:57:32.926+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+2026-03-18T21:57:39.929+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:01:48.166+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+(node:10399) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-18T22:06:51.357+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-18T22:19:02.360+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:19:19.793+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+(node:13536) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-18T22:24:28.084+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-18T22:25:38.951+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:25:56.520+08:00 [feishu] feishu[default] final reply failed: AxiosError: Request failed with status code 502
+(node:14742) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-18T22:30:38.325+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-18T22:31:43.651+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:32:04.563+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:32:15.528+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:32:15.532+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:33:30.866+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:33:30.869+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:33:53.602+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:36:38.095+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:37:07.219+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:37:07.222+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:37:07.922+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:38:05.920+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:38:05.923+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:38:08.077+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:51:25.562+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:55:04.009+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:56:15.570+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:56:41.094+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:57:38.983+08:00 [feishu] streaming start failed: Error: Create card request failed with HTTP 400
+2026-03-18T22:59:04.305+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T22:59:38.145+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T23:00:58.835+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T23:02:51.825+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-18T23:03:17.071+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T02:00:00.203+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T06:00:00.201+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T08:22:35.446+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T08:22:35.449+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T22:25:12.038+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T22:25:12.063+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T22:25:25.395+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace-article/MEMORY.md'
+2026-03-19T23:00:00.678+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-19T23:00:13.025+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/memory/2026-03-19.md'
+2026-03-19T23:01:36.135+08:00 [tools] edit failed: Found 2 occurrences of the text in /Users/whope/.openclaw/workspace/.learnings/LEARNINGS.md. The text must be unique. Please provide more context to make it unique.
+2026-03-20T02:00:00.233+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T06:00:00.268+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T16:26:22.619+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T16:26:49.130+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/skills/xhs-scraper/scripts/.env'
+2026-03-20T16:36:22.642+08:00 [agent/embedded] embedded run timeout: runId=acea2b10-e713-45c8-b417-4bfa7cfdbd0b sessionId=177ecc44-340e-4154-affa-236a3b48e409 timeoutMs=600000
+2026-03-20T16:36:52.679+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-20T16:36:52.683+08:00 [agent/embedded] embedded run failover decision: runId=acea2b10-e713-45c8-b417-4bfa7cfdbd0b stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-20T16:36:52.691+08:00 [diagnostic] lane task error: lane=main durationMs=630080 error="FailoverError: LLM request timed out."
+2026-03-20T16:36:52.694+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18 durationMs=630087 error="FailoverError: LLM request timed out."
+2026-03-20T16:36:52.704+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-20T16:36:52.738+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T16:46:52.769+08:00 [agent/embedded] embedded run timeout: runId=acea2b10-e713-45c8-b417-4bfa7cfdbd0b sessionId=177ecc44-340e-4154-affa-236a3b48e409 timeoutMs=600000
+2026-03-20T16:47:06.884+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-20T16:47:06.888+08:00 [agent/embedded] embedded run failover decision: runId=acea2b10-e713-45c8-b417-4bfa7cfdbd0b stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3-max-2026-01-23 profile=sha256:8ce8392169d2
+2026-03-20T16:47:06.891+08:00 [diagnostic] lane task error: lane=main durationMs=614182 error="FailoverError: LLM request timed out."
+2026-03-20T16:47:06.892+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18 durationMs=614184 error="FailoverError: LLM request timed out."
+2026-03-20T16:47:06.899+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=unknown next=modelstudio/qwen3-coder-next
+2026-03-20T16:47:06.939+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T16:50:29.209+08:00 [model-fallback/decision] model fallback decision: decision=candidate_succeeded requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-coder-next reason=unknown next=none
+2026-03-20T16:54:58.066+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T17:04:58.100+08:00 [agent/embedded] embedded run timeout: runId=86315dcd-9822-4f19-befe-bfac6ce9d48d sessionId=177ecc44-340e-4154-affa-236a3b48e409 timeoutMs=600000
+2026-03-20T17:04:58.190+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-20T17:04:58.192+08:00 [agent/embedded] embedded run failover decision: runId=86315dcd-9822-4f19-befe-bfac6ce9d48d stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-20T17:04:58.195+08:00 [diagnostic] lane task error: lane=main durationMs=600144 error="FailoverError: LLM request timed out."
+2026-03-20T17:04:58.196+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18 durationMs=600149 error="FailoverError: LLM request timed out."
+2026-03-20T17:04:58.199+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-20T17:04:58.239+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T17:06:46.746+08:00 [model-fallback/decision] model fallback decision: decision=candidate_succeeded requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=unknown next=none
+2026-03-20T21:03:55.903+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T21:07:06.011+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T23:00:00.753+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-20T23:00:15.312+08:00 [tools] read failed: ENOENT: no such file or directory, access '/Users/whope/.openclaw/workspace/memory/2026-03-20.md'
+2026-03-21T00:00:04.044+08:00 [ws] handshake timeout conn=2a58d7d8-c694-43eb-8ae9-33eefab8015e remote=127.0.0.1
+2026-03-21T00:00:08.887+08:00 [ws] closed before connect conn=2a58d7d8-c694-43eb-8ae9-33eefab8015e remote=127.0.0.1 fwd=n/a origin=n/a host=127.0.0.1:18789 ua=n/a code=1000 reason=n/a
+2026-03-21T00:00:40.812+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T00:01:43.853+08:00 [tools] web_search failed: xAI API error (400): {"code":"Client specified an invalid argument","error":"Incorrect API key provided: sk***XR. You can obtain an API key from https://console.x.ai."}
+2026-03-21T00:02:10.023+08:00 [tools] exec failed: env: node: No such file or directory
+
+Command not found
+(node:84851) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-03-21T00:05:47.956+08:00 [hooks:loader] Loading managed hook code into the gateway process. Managed hooks are trusted local code.
+2026-03-21T00:06:38.662+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T00:06:49.201+08:00 [tools] tools.profile (messaging) allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T00:06:49.203+08:00 [tools] agents.article.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T00:17:14.267+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T02:00:00.194+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T06:00:00.388+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T11:17:54.893+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T11:20:10.512+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T11:23:27.277+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T11:25:03.522+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T15:31:50.049+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T15:32:47.575+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T15:34:57.074+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T15:36:02.730+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T15:38:56.771+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:17:10.157+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:19:51.545+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:20:37.236+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:20:49.586+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:21:04.600+08:00 [agent/embedded] embedded run timeout: runId=slug-gen-1774081249417 sessionId=slug-generator-1774081249417 timeoutMs=15000
+2026-03-21T16:21:04.643+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-21T16:21:04.647+08:00 [agent/embedded] embedded run failover decision: runId=slug-gen-1774081249417 stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-21T16:21:04.651+08:00 [diagnostic] lane task error: lane=main durationMs=15228 error="FailoverError: LLM request timed out."
+2026-03-21T16:21:04.654+08:00 [diagnostic] lane task error: lane=session:temp:slug-generator durationMs=15234 error="FailoverError: LLM request timed out."
+2026-03-21T16:21:04.659+08:00 [llm-slug-generator] Failed to generate slug: FailoverError: LLM request timed out.
+    at file:///opt/homebrew/lib/node_modules/openclaw/dist/model-selection-CU2b7bN6.js:111572:13
+    at file:///opt/homebrew/lib/node_modules/openclaw/dist/model-selection-CU2b7bN6.js:58725:22
+2026-03-21T16:21:05.620+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:21:38.744+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:31:38.761+08:00 [agent/embedded] embedded run timeout: runId=bb999d66-d429-4b28-a202-8fc6438e1c32 sessionId=4115fe70-1188-46cc-b8bf-1d6366007511 timeoutMs=600000
+2026-03-21T16:31:38.792+08:00 [agent/embedded] Profile modelstudio:default timed out. Trying next account...
+2026-03-21T16:31:38.796+08:00 [agent/embedded] embedded run failover decision: runId=bb999d66-d429-4b28-a202-8fc6438e1c32 stage=assistant decision=fallback_model reason=timeout provider=modelstudio/qwen3.5-plus profile=sha256:8ce8392169d2
+2026-03-21T16:31:38.801+08:00 [diagnostic] lane task error: lane=main durationMs=600062 error="FailoverError: LLM request timed out."
+2026-03-21T16:31:38.804+08:00 [diagnostic] lane task error: lane=session:agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba durationMs=600068 error="FailoverError: LLM request timed out."
+2026-03-21T16:31:38.814+08:00 [model-fallback/decision] model fallback decision: decision=candidate_failed requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3.5-plus reason=unknown next=modelstudio/qwen3-max-2026-01-23
+2026-03-21T16:31:38.842+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T16:32:39.224+08:00 [model-fallback/decision] model fallback decision: decision=candidate_succeeded requested=modelstudio/qwen3.5-plus candidate=modelstudio/qwen3-max-2026-01-23 reason=unknown next=none
+2026-03-21T16:32:41.683+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T20:12:44.088+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T20:12:51.636+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+2026-03-21T20:13:56.697+08:00 [tools] agents.main.tools.allow allowlist contains unknown entries (apply_patch, cron). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.

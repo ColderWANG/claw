@@ -66,6 +66,31 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - elite-memory reindex 无法运行
 **临时方案**: Gateway 进程使用内置 node 运行时，不影响已启动的服务
 
+### Edit 工具 - 精确匹配要求
+**问题**: `Could not find the exact text in ... The old text must match exactly including all whitespace and newlines.`
+**原因**: oldText 与文件内容不完全一致（空格、换行、缩进）
+**解决**: 
+- 先用 read 工具读取目标文件的准确内容
+- 复制要替换的文本时确保完全一致（包括缩进、空行）
+- 对于频繁变动的文件，使用更小的替换片段
+- 或直接用 write 工具整体重写文件（适用于小文件）
+
+### sessions_spawn - thread 参数要求
+**问题**: `mode="session" requires thread=true so the subagent can stay bound to a thread.`
+**原因**: mode="session" 必须配合 thread=true 使用
+**解决**: 
+- `mode="run"` + `thread=false` → 一次性任务，不绑定线程
+- `mode="session"` + `thread=true` → 持久会话，绑定到 Discord/飞书线程
+- Discord/飞书场景下创建持久子 agent 必须用 `thread: true`
+
+### sessions_send - 有效 sessionKey
+**问题**: `No session found: feishu:user:ou_xxx`
+**原因**: 目标 session 不存在（已被重置或清理）
+**解决**: 
+- 用 sessions_list 确认目标 session 存在
+- 使用 sessionKey 的通用格式（如 `agent:main:feishu:direct:<user_id>`）
+- 捕获错误并 gracefully 降级（如改为直接回复当前消息）
+
 ---
 
 Add whatever helps you do your job. This is your cheat sheet.

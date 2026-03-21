@@ -1,0 +1,51 @@
+2026/03/21-00:17:38.266 150f507 Reusing MANIFEST /Users/whope/.openclaw/browser/openclaw/user-data/Default/Local Storage/leveldb/MANIFEST-000001
+2026/03/21-00:17:38.268 150f507 Recovering log #3
+2026/03/21-00:17:38.268 150f507 Reusing old log /Users/whope/.openclaw/browser/openclaw/user-data/Default/Local Storage/leveldb/000003.log 
+2026/03/21-00:18:38.451 150f50b Level-0 table #5: started
+2026/03/21-00:18:38.864 150f50b Level-0 table #5: 24268 bytes OK
+2026/03/21-00:18:38.888 150f50b Delete type=0 #3
+2026/03/21-01:13:39.703 150f50b Level-0 table #7: started
+2026/03/21-01:13:39.713 150f50b Level-0 table #7: 13844 bytes OK
+2026/03/21-01:13:39.717 150f50b Delete type=0 #4
+2026/03/21-02:09:39.747 150f50b Level-0 table #9: started
+2026/03/21-02:09:39.751 150f50b Level-0 table #9: 13850 bytes OK
+2026/03/21-02:09:39.753 150f50b Delete type=0 #6
+2026/03/21-03:04:39.640 150f50b Level-0 table #11: started
+2026/03/21-03:04:39.649 150f50b Level-0 table #11: 13864 bytes OK
+2026/03/21-03:04:39.652 150f50b Delete type=0 #8
+2026/03/21-04:00:39.789 150f50b Level-0 table #13: started
+2026/03/21-04:00:39.803 150f50b Level-0 table #13: 13905 bytes OK
+2026/03/21-04:00:39.805 150f50b Delete type=0 #10
+2026/03/21-04:55:39.800 150f50b Level-0 table #15: started
+2026/03/21-04:55:39.809 150f50b Level-0 table #15: 13875 bytes OK
+2026/03/21-04:55:39.814 150f50b Delete type=0 #12
+2026/03/21-04:55:39.816 150f50b Compacting 4@0 + 1@1 files
+2026/03/21-04:55:39.821 150f50b Generated table #16@0: 6 keys, 1966 bytes
+2026/03/21-04:55:39.821 150f50b Compacted 4@0 + 1@1 files => 1966 bytes
+2026/03/21-04:55:39.821 150f50b compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/21-04:55:39.822 150f50b Delete type=2 #15
+2026/03/21-04:55:39.823 150f50b Delete type=2 #7
+2026/03/21-04:55:39.823 150f50b Delete type=2 #13
+2026/03/21-04:55:39.823 150f50b Delete type=2 #11
+2026/03/21-04:55:39.823 150f50b Delete type=2 #9
+2026/03/21-05:51:39.822 150f50b Level-0 table #18: started
+2026/03/21-05:51:39.834 150f50b Level-0 table #18: 14007 bytes OK
+2026/03/21-05:51:39.842 150f50b Delete type=0 #14
+2026/03/21-06:47:39.821 150f50b Level-0 table #20: started
+2026/03/21-06:47:39.830 150f50b Level-0 table #20: 13845 bytes OK
+2026/03/21-06:47:39.833 150f50b Delete type=0 #17
+2026/03/21-07:42:39.843 150f50b Level-0 table #22: started
+2026/03/21-07:42:39.851 150f50b Level-0 table #22: 13947 bytes OK
+2026/03/21-07:42:39.853 150f50b Delete type=0 #19
+2026/03/21-08:38:39.875 150f50b Level-0 table #24: started
+2026/03/21-08:38:39.880 150f50b Level-0 table #24: 13855 bytes OK
+2026/03/21-08:38:39.882 150f50b Delete type=0 #21
+2026/03/21-08:38:39.885 150f50b Compacting 4@0 + 1@1 files
+2026/03/21-08:38:39.890 150f50b Generated table #25@0: 6 keys, 1688 bytes
+2026/03/21-08:38:39.890 150f50b Compacted 4@0 + 1@1 files => 1688 bytes
+2026/03/21-08:38:39.891 150f50b compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/21-08:38:39.892 150f50b Delete type=2 #16
+2026/03/21-08:38:39.892 150f50b Delete type=2 #20
+2026/03/21-08:38:39.892 150f50b Delete type=2 #22
+2026/03/21-08:38:39.892 150f50b Delete type=2 #18
+2026/03/21-08:38:39.892 150f50b Delete type=2 #24

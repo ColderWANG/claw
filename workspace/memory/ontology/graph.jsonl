@@ -18,5 +18,3 @@
 {"op": "relate", "from": "proj_xhs_001", "rel": "has_owner", "to": "person_001", "properties": {}, "created": "2026-03-15T19:36:00Z"}
 {"op": "relate", "from": "proj_xhs_001", "rel": "uses_skill", "to": "skill_xhs_001", "properties": {}, "created": "2026-03-15T19:36:00Z"}
 {"op": "update", "entity": {"id": "proj_xhs_001", "type": "Project", "properties": {"name": "小红书项目", "status": "active", "description": "小红书相关能力集合，包含笔记抓取、数据分析等多个子能力", "owner": "鹏哥"}, "created": "2026-03-15T19:36:00Z", "updated": "2026-03-15T19:39:00Z"}}
-{"op": "create", "entity": {"id": "task_xhs_001", "type": "Task", "properties": {"title": "每日上班提醒", "status": "recurring", "description": "每天早上 9 点提醒鹏哥该上班了", "priority": "normal"}, "created": "2026-03-15T19:42:00Z", "updated": "2026-03-15T19:42:00Z"}}
-{"op": "relate", "from": "proj_xhs_001", "rel": "has_task", "to": "task_xhs_001", "properties": {}, "created": "2026-03-15T19:42:00Z"}

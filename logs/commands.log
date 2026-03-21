@@ -37,3 +37,11 @@
 {"timestamp":"2026-03-15T14:54:53.768Z","action":"reset","sessionKey":"agent:article:main","senderId":"unknown","source":"gateway:sessions.reset"}
 {"timestamp":"2026-03-16T04:48:26.706Z","action":"reset","sessionKey":"agent:article:feishu:group:oc_d9147df77c7be71bad9040475b026d18","senderId":"ou_71442960c707b1c88b494a58cd532598","source":"feishu"}
 {"timestamp":"2026-03-16T04:54:34.253Z","action":"reset","sessionKey":"agent:article:feishu:direct:ou_71442960c707b1c88b494a58cd532598","senderId":"ou_71442960c707b1c88b494a58cd532598","source":"feishu"}
+{"timestamp":"2026-03-16T15:16:51.945Z","action":"reset","sessionKey":"agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}
+{"timestamp":"2026-03-16T15:24:20.700Z","action":"reset","sessionKey":"agent:article:main","senderId":"unknown","source":"gateway:sessions.reset"}
+{"timestamp":"2026-03-16T16:24:42.570Z","action":"reset","sessionKey":"agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}
+{"timestamp":"2026-03-16T16:24:54.530Z","action":"reset","sessionKey":"agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}
+{"timestamp":"2026-03-17T00:28:49.712Z","action":"reset","sessionKey":"agent:article:feishu:group:oc_d9147df77c7be71bad9040475b026d18","senderId":"ou_71442960c707b1c88b494a58cd532598","source":"feishu"}
+{"timestamp":"2026-03-18T09:12:30.039Z","action":"reset","sessionKey":"agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}
+{"timestamp":"2026-03-21T08:20:49.402Z","action":"reset","sessionKey":"agent:main:feishu:direct:ou_1e4ccdb0fe36cea821485340ef1c8aba","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}
+{"timestamp":"2026-03-21T12:12:43.983Z","action":"reset","sessionKey":"agent:main:feishu:group:oc_d9147df77c7be71bad9040475b026d18","senderId":"ou_1e4ccdb0fe36cea821485340ef1c8aba","source":"feishu"}

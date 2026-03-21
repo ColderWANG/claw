@@ -30,6 +30,25 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
+from http_client import http_get_json as _http_get_json
+from http_client import http_post_json as _http_post_json
+from log_config import setup_logger
+from tmp_manager import (
+    CHROME_PROFILE_DIR,
+    CSV_COLUMNS,
+    HISTORY_FILE,
+    QR_SCREENSHOT_PATH,
+    SKILL_DIR,
+    TABLE_DIR,
+    TMP_DIR,
+    cleanup_before_run,
+    cleanup_qr_screenshots,
+)
+
+logger = setup_logger("scraper")
+
+# ---- 短链域名白名单 ----
+_XHS_SHORT_LINK_HOSTS = {"xhslink.com", "www.xhslink.com"}
 
 BITBROWSER_BASE_URL = "http://127.0.0.1:52008"
 DEFAULT_XHS_URL = "https://www.xiaohongshu.com/explore"
@@ -57,26 +76,7 @@ NOTE_CONTENT_NOISE = (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-SKILL_DIR = BASE_DIR.parent
-TMP_DIR = BASE_DIR / "tmp"
-TABLE_DIR = TMP_DIR / "tables"
-HISTORY_FILE = TMP_DIR / "scraped_history.jsonl"
-QR_SCREENSHOT_PATH = TMP_DIR / "xhs_login_qr.png"
-CHROME_PROFILE_DIR = SKILL_DIR / "chrome-profile"
 DEFAULT_CHROME_USER_DATA_DIR = CHROME_PROFILE_DIR
-CSV_COLUMNS = [
-    "笔记标题",
-    "账号名称",
-    "笔记内容",
-    "笔记标签",
-    "点赞数",
-    "收藏数",
-    "评论数",
-    "笔记图片",
-    "笔记链接",
-    "笔记发布时间",
-    "采集时间",
-]
 
 
 # 这些错误一旦出现，通常说明当前浏览器上下文已经不可恢复，继续在当前任务里重试只会制造噪音。
@@ -163,27 +163,66 @@ def _format_images_for_csv(images) -> str:
     return json.dumps([], ensure_ascii=False)
 
 
-def _http_post_json(url: str, payload: dict, timeout: int = 20) -> dict:
-    """发送 JSON POST 请求并返回字典；统一封装 HTTP 与 JSON 解析异常。"""
-    req = Request(
-        url,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urlopen(req, timeout=timeout) as resp:
-            text = resp.read().decode("utf-8", errors="ignore")
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"{url} HTTP {exc.code}: {body[:200]}") from exc
-    except URLError as exc:
-        raise RuntimeError(f"request failed for {url}: {exc}") from exc
+# _http_post_json 和 _http_get_json 由 http_client 共享模块提供
 
+
+def _is_xhs_short_link(url: str) -> bool:
+    """判断是否为小红书短链接（xhslink.com）。"""
     try:
-        return json.loads(text)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"{url} returned non-JSON: {text[:200]}") from exc
+        parsed = urlparse(url.strip())
+        return parsed.hostname in _XHS_SHORT_LINK_HOSTS
+    except Exception:
+        return False
+
+
+def _resolve_xhs_short_link(url: str, timeout: int = 10) -> str:
+    """解析小红书短链接，跟踪 HTTP 重定向获取最终的 xiaohongshu.com URL。
+
+    如果解析失败或者不是短链接，返回原始 URL。
+    """
+    if not _is_xhs_short_link(url):
+        return url
+    try:
+        # 使用移动端 UA 模拟，提高成功率
+        req = Request(
+            url.strip(),
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                    "AppleWebKit/605.1.15 (KHTML, like Gecko) "
+                    "Version/17.0 Mobile/15E148 Safari/604.1"
+                ),
+            },
+            method="GET",
+        )
+        with urlopen(req, timeout=timeout) as resp:
+            final_url = resp.url or url
+            if "xiaohongshu.com" in final_url:
+                logger.info("短链解析成功: %s -> %s", url, final_url)
+                return final_url
+            # 有些场景 urlopen 不跟踪所有重定向，尝试从 HTML 中提取 meta refresh
+            body = resp.read(4096).decode("utf-8", errors="ignore")
+            import re as _re
+            meta_match = _re.search(r'url=(https?://[^"\'>\s]+)', body, _re.IGNORECASE)
+            if meta_match:
+                resolved = meta_match.group(1)
+                if "xiaohongshu.com" in resolved:
+                    logger.info("短链 meta 解析成功: %s -> %s", url, resolved)
+                    return resolved
+            logger.warning("短链重定向未到小红书域: %s -> %s", url, final_url)
+            return final_url
+    except Exception as exc:
+        logger.warning("短链解析失败(%s): %s, 将尝试在浏览器内打开原链接", url, exc)
+        return url
+
+
+def _resolve_target_urls(raw_urls: list[str]) -> list[str]:
+    """批量解析目标 URL 列表，将短链接转换为实际小红书链接。"""
+    resolved = []
+    for u in raw_urls:
+        resolved_url = _resolve_xhs_short_link(u)
+        resolved.append(resolved_url)
+    return resolved
 
 
 def _bb_post(base_url: str, path: str, payload: dict) -> dict:
@@ -273,22 +312,7 @@ def _bb_close_profile(base_url: str, profile_id: str) -> None:
         raise RuntimeError(response.get("msg") or "failed to close BitBrowser profile")
 
 
-def _http_get_json(url: str, timeout: int = 10) -> dict:
-    """发送 GET 请求并解析 JSON，用于读取 Chrome 调试端点。"""
-    req = Request(url, headers={"Accept": "application/json"}, method="GET")
-    try:
-        with urlopen(req, timeout=timeout) as resp:
-            text = resp.read().decode("utf-8", errors="ignore")
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"{url} HTTP {exc.code}: {body[:200]}") from exc
-    except URLError as exc:
-        raise RuntimeError(f"request failed for {url}: {exc}") from exc
 
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"{url} returned non-JSON: {text[:200]}") from exc
 
 
 def _resolve_chrome_binary(chrome_binary: str = "") -> str:
@@ -779,73 +803,31 @@ def _pick_context_and_page(browser):
     return page
 
 
-def _cleanup_qr_screenshots() -> int:
-    """删除历史二维码截图，避免误用旧图。"""
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    removed = 0
-    for pattern in ("xhs_login_qr*.png",):
-        for path in TMP_DIR.glob(pattern):
-            try:
-                path.unlink()
-                removed += 1
-            except Exception:
-                pass
-    return removed
+
 
 
 def _notify_user(args: argparse.Namespace, text: str) -> None:
-    """内部调用 notify.py 发送文本通知。"""
+    """发送飞书文本通知。"""
     if not getattr(args, "notify_receive_id", None):
         return
-    receive_id = args.notify_receive_id
-    id_type = getattr(args, "notify_id_type", "chat_id")
-    cmd = [
-        "python", str(SKILL_DIR / "scripts" / "notify.py"), "text",
-        "--receive-id", receive_id,
-        "--id-type", id_type,
-        "-m", text
-    ]
     try:
-        log_file = SKILL_DIR / "tmp" / "notify_debug.log"
-        log_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(log_file, "a", encoding="utf-8") as f:
-            f.write(f"\n--- notify text [{id_type}={receive_id}] ---\n")
-            f.write(f"message: {text[:100]}\n")
-            result = subprocess.run(cmd, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if result.returncode != 0 or result.stderr:
-                f.write(f"returncode: {result.returncode}\n")
-                f.write(f"stderr: {result.stderr.decode('utf-8', errors='replace')}\n")
-            else:
-                f.write("status: OK\n")
+        from notify import send_text
+        send_text(args.notify_receive_id, text, id_type=getattr(args, "notify_id_type", "chat_id"),
+                  app_id=getattr(args, "feishu_app_id", ""), app_secret=getattr(args, "feishu_app_secret", ""))
     except Exception as e:
-        print(f"[notify] failed to send text: {e}")
+        logger.warning("通知发送失败: %s", e)
 
 
 def _notify_qr(args: argparse.Namespace, qr_path: str) -> None:
-    """内部调用 notify.py 发送二维码通知。"""
+    """发送飞书二维码通知。"""
     if not getattr(args, "notify_receive_id", None):
         return
-    receive_id = args.notify_receive_id
-    id_type = getattr(args, "notify_id_type", "chat_id")
-    cmd = [
-        "python", str(SKILL_DIR / "scripts" / "notify.py"), "qr",
-        "--receive-id", receive_id,
-        "--id-type", id_type,
-        "--image-path", qr_path
-    ]
     try:
-        log_file = SKILL_DIR / "tmp" / "notify_debug.log"
-        log_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(log_file, "a", encoding="utf-8") as f:
-            f.write(f"\n--- notify qr [{id_type}={receive_id}] ---\n")
-            result = subprocess.run(cmd, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if result.returncode != 0 or result.stderr:
-                f.write(f"returncode: {result.returncode}\n")
-                f.write(f"stderr: {result.stderr.decode('utf-8', errors='replace')}\n")
-            else:
-                f.write("status: OK\n")
+        from notify import send_qr
+        send_qr(args.notify_receive_id, qr_path, id_type=getattr(args, "notify_id_type", "chat_id"),
+                app_id=getattr(args, "feishu_app_id", ""), app_secret=getattr(args, "feishu_app_secret", ""))
     except Exception as e:
-        print(f"[notify] failed to send qr: {e}")
+        logger.warning("二维码通知发送失败: %s", e)
 
 
 def _load_scraped_titles() -> set[str]:
@@ -893,24 +875,7 @@ def _append_scraped_history(notes: list[dict]) -> None:
         pass
 
 
-def _cleanup_history_outputs() -> dict:
-    """抓取前清理历史 tables 与二维码文件。"""
-    TABLE_DIR.mkdir(parents=True, exist_ok=True)
-    removed_tables = 0
 
-    for path in TABLE_DIR.iterdir():
-        try:
-            if path.is_file():
-                path.unlink()
-                removed_tables += 1
-        except Exception:
-            pass
-
-    removed_qr = _cleanup_qr_screenshots()
-    return {
-        "removed_table_files": removed_tables,
-        "removed_qr_files": removed_qr,
-    }
 
 
 def _find_best_qr_element(page):
@@ -965,7 +930,7 @@ def _find_best_qr_element(page):
 
 def _capture_qr_only(page) -> str:
     """仅截取二维码区域，返回截图路径；找不到二维码时返回空字符串。"""
-    _cleanup_qr_screenshots()
+    cleanup_qr_screenshots()
 
     qr_ele = _find_best_qr_element(page)
     if not qr_ele:
@@ -1082,7 +1047,7 @@ def _wait_for_login_and_refresh_cookie(
 
     while True:
         if wait_timeout_sec > 0 and time.monotonic() - start > wait_timeout_sec:
-            print(f"login timeout after {wait_timeout_sec} seconds", flush=True)
+            logger.warning("登录超时: %d 秒", wait_timeout_sec)
             return {
                 "ok": False,
                 "message": f"login timeout after {wait_timeout_sec} seconds",
@@ -1478,10 +1443,25 @@ def _extract_profile_card_meta(card) -> dict:
     except Exception:
         card_text = ""
 
+    card_title = ""
+    try:
+        # 尝试通过特定选择器精确提取卡片标题
+        title_el = card.query_selector('.title, [class*="title"], a.title')
+        if title_el:
+            card_title = (title_el.inner_text() or "").strip()
+        else:
+            # 备用方案：卡片首行往往是标题
+            first_line = card_text.strip().split('\n')[0].strip() if card_text else ""
+            if first_line and len(first_line) > 2:
+                card_title = first_line
+    except Exception:
+        pass
+
     return {
         "note_id": selected_note_id,
         "link": selected_link,
         "card_likes": _extract_card_likes(card_text),
+        "card_title": card_title,
     }
 
 
@@ -1681,18 +1661,13 @@ def _scrape_cards_by_click(
     """列表页模式：在当前页面点击卡片抓取（主页/关键词搜索通用）。"""
     rows = []
     seen_note_ids = set()
-    scanned_count = 0
+    clicked_count = 0
     filtered_out_count = 0
     prefilter_out_count = 0
     dedup_skip_count = 0
     _history = history_titles or set()
 
-    only_like_filter = (
-        int(min_likes) > 0
-        and int(min_comments) <= 0
-        and int(min_collects) <= 0
-        and not required_tags
-    )
+    has_likes_prefilter = int(min_likes) > 0
 
     idle_rounds = 0
     max_rounds = 55
@@ -1723,13 +1698,16 @@ def _scrape_cards_by_click(
                 continue
             seen_note_ids.add(note_id)
 
+            card_title = meta.get("card_title")
+            if card_title and card_title in _history:
+                dedup_skip_count += 1
+                continue
+
             card_likes = meta.get("card_likes")
-            if only_like_filter:
-                # 仅点赞过滤模式下，卡片点赞提取失败或未达阈值都不放大查看。
-                if card_likes is None:
-                    prefilter_out_count += 1
-                    continue
-                if int(card_likes) < int(min_likes):
+            if has_likes_prefilter:
+                # 若卡片上没有点赞数字（None，即 0 赞），或提取到的点赞数未达阈值，则跳过
+                likes_val = int(card_likes) if card_likes is not None else 0
+                if likes_val < int(min_likes):
                     prefilter_out_count += 1
                     continue
 
@@ -1737,7 +1715,7 @@ def _scrape_cards_by_click(
             if detail_page is None:
                 continue
 
-            scanned_count += 1
+            clicked_count += 1
             note = _extract_note_detail_from_current_page(detail_page, str(meta.get("link") or ""))
             if note.get("login_required"):
                 _close_note_view(page, detail_page, list_url)
@@ -1760,21 +1738,21 @@ def _scrape_cards_by_click(
             # ---- 拟人化：每条笔记间随机停顿 ----
             page.wait_for_timeout(random.randint(1500, 4000))
             # 每隔随机 5-8 条，做一次更长的"阅读休息"
-            if scanned_count > 0 and scanned_count % random.randint(5, 8) == 0:
+            if clicked_count > 0 and clicked_count % random.randint(5, 8) == 0:
                 long_pause = random.randint(5000, 12000)
-                print(f"[humanize] 阅读休息 {long_pause/1000:.1f}s", flush=True)
+                logger.debug("阅读休息 %.1fs", long_pause / 1000)
                 page.wait_for_timeout(long_pause)
 
             if len(rows) >= int(note_count):
                 return {
                     "ok": True,
                     "rows": rows,
-                    "scanned_count": scanned_count,
+                    "scanned_count": len(seen_note_ids),
+                    "clicked_count": clicked_count,
                     "filtered_out_count": filtered_out_count,
                     "prefilter_out_count": prefilter_out_count,
                     "dedup_skip_count": dedup_skip_count,
-                    "prefilter_mode": "card_likes" if only_like_filter else "",
-                    "candidate_link_count": len(seen_note_ids),
+                    "prefilter_mode": "card_likes" if has_likes_prefilter else "",
                     "completion_reason": "reached_filter_target",
                     "exhausted_all_notes": False,
                 }
@@ -1792,12 +1770,12 @@ def _scrape_cards_by_click(
     return {
         "ok": True,
         "rows": rows,
-        "scanned_count": scanned_count,
+        "scanned_count": len(seen_note_ids),
+        "clicked_count": clicked_count,
         "filtered_out_count": filtered_out_count,
         "prefilter_out_count": prefilter_out_count,
         "dedup_skip_count": dedup_skip_count,
-        "prefilter_mode": "card_likes" if only_like_filter else "",
-        "candidate_link_count": len(seen_note_ids),
+        "prefilter_mode": "card_likes" if has_likes_prefilter else "",
         "completion_reason": "all_notes_visited",
         "exhausted_all_notes": True,
     }
@@ -2396,8 +2374,9 @@ def _normalize_scrape_result_metrics(scrape_result: dict) -> dict:
     """将抓取结果中的统计字段统一转为稳定类型，减少主流程样板代码。"""
     return {
         "scanned_count": int(scrape_result.get("scanned_count", 0) or 0),
+        "clicked_count": int(scrape_result.get("clicked_count", 0) or 0),
         "filtered_out_count": int(scrape_result.get("filtered_out_count", 0) or 0),
-        "candidate_link_count": int(scrape_result.get("candidate_link_count", 0) or 0),
+        "dedup_skip_count": int(scrape_result.get("dedup_skip_count", 0) or 0),
         "prefilter_out_count": int(scrape_result.get("prefilter_out_count", 0) or 0),
         "prefilter_mode": str(scrape_result.get("prefilter_mode") or ""),
         "completion_reason": str(scrape_result.get("completion_reason") or ""),
@@ -2475,11 +2454,13 @@ def run_scrape_framework(
             if t:
                 history_titles.add(t)
     
-    print(
-        f"任务完成：模式={mode_clean}，抓取={len(rows)} 条，"
-        f"扫描={metrics['scanned_count']} 条，过滤未命中={metrics['filtered_out_count']} 条，"
-        f"去重={metrics.get('dedup_skip_count', 0)} 条， CSV={csv_path}",
-        flush=True,
+    logger.info(
+        "任务完成: 模式=%s, 抓取=%d 条, "
+        "扫描=%d 条, 点击=%d 条, "
+        "命中=%d 条, 去重=%d 条, CSV=%s",
+        mode_clean, len(rows),
+        metrics['scanned_count'], metrics['clicked_count'],
+        len(rows), metrics['dedup_skip_count'], csv_path,
     )
 
     return {
@@ -2489,9 +2470,10 @@ def run_scrape_framework(
         "requested_count": note_count,
         "collected_count": len(rows),
         "scanned_count": metrics["scanned_count"],
+        "clicked_count": metrics["clicked_count"],
         "filtered_out_count": metrics["filtered_out_count"],
         "prefilter_out_count": metrics["prefilter_out_count"],
-        "dedup_skip_count": metrics.get("dedup_skip_count", 0),
+        "dedup_skip_count": metrics["dedup_skip_count"],
         **metrics,
         "results": rows,
         "table_file_path": csv_path,
@@ -2587,7 +2569,7 @@ def ensure_login(
             initial_login_state = _evaluate_login_state(page, context)
             login_required = bool(initial_login_state.get("login_required"))
             if login_required:
-                print("登录态检测：失效，进入重新登录流程，请扫码完成登录。", flush=True)
+                logger.info("登录态检测: 失效，进入重新登录流程，请扫码完成登录。")
                 qr_path = _capture_login_qr_with_fallback(page)
                 if not qr_path:
                     return _result({
@@ -2596,9 +2578,9 @@ def ensure_login(
                         "error": "qr_not_found",
                         "message": "login required but QR area was not detected",
                     })
-                print(f"\n📱 二维码已生成：{qr_path}", flush=True)
-                print(f"QR_IMAGE_PATH: {qr_path}", flush=True)
-                print("请扫描上方二维码完成登录...\n", flush=True)
+                logger.info("二维码已生成: %s", qr_path)
+                logger.info("QR_IMAGE_PATH: %s", qr_path)
+                logger.info("请扫描上方二维码完成登录...")
                 try:
                     args_obj = _parse_args()
                     _notify_qr(args_obj, qr_path)
@@ -2621,7 +2603,7 @@ def ensure_login(
                     })
                 cookie_sync = wait_result
             else:
-                print("登录态检测：正常，继续执行抓取任务。", flush=True)
+                logger.info("登录态检测: 正常，继续执行抓取任务。")
                 cookie_sync = persist_login_state()
 
             final_login_state = _evaluate_login_state(page, context)
@@ -2658,7 +2640,7 @@ def ensure_login(
         error_text = str(exc)
         error_type = _classify_immediate_abort_error(error_text)
         if error_type:
-            print(f"FATAL_ABORT: {error_type}: {error_text}", flush=True)
+            logger.critical("FATAL_ABORT: %s: %s", error_type, error_text)
         return _result({
             "ok": False,
             "error": error_text,
@@ -2721,8 +2703,9 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="Compatibility flag: do not close a browser launched by this script after exit",
     )
-    parser.add_argument("--mode", choices=["profile", "keyword"], default="profile", help="Scrape mode")
+    parser.add_argument("--mode", choices=["profile", "keyword", "note"], default="profile", help="Scrape mode")
     parser.add_argument("--profile-url", default="", help="Blogger profile URL for profile mode")
+    parser.add_argument("--note-url", default="", help="Note URL(s) for note mode, comma-separated. Supports xhslink.com short links.")
     parser.add_argument("--keyword", default="", help="Keyword for keyword mode")
     parser.add_argument("--note-count", type=int, default=1, help="Required: number of notes to scrape")
     parser.add_argument("--min-likes", type=int, default=0, help="Optional: min likes filter")
@@ -2736,7 +2719,129 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--output-csv", default="", help="Optional: explicit csv output path")
     parser.add_argument("--notify-receive-id", default="", help="Feishu chat_id or open_id")
     parser.add_argument("--notify-id-type", choices=["chat_id", "open_id"], default="chat_id", help="Feishu id type")
+    parser.add_argument("--feishu-app-id", default="", help="Feishu App ID")
+    parser.add_argument("--feishu-app-secret", default="", help="Feishu App Secret")
     return parser.parse_args()
+
+
+def _run_note_mode(page, context, selected_profile_id: str, args, targets: list[str], history_titles) -> dict:
+    """note 模式：逐个打开笔记链接，提取详情，导出 CSV。"""
+    _notify_user(args, f"🚀 笔记直抓模式，共识别到 {len(targets)} 条笔记链接，将依次抓取。")
+
+    rows: list[dict] = []
+    results: list[dict] = []
+    consecutive_failures = 0
+    all_csv_paths: list[str] = []
+
+    for i, note_url in enumerate(targets, 1):
+        _notify_user(args, f"▶️ 正在抓取 [{i}/{len(targets)}]: {note_url}")
+        try:
+            page.goto(note_url, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(random.randint(2200, 3800))
+
+            # 检测登录态
+            if _is_login_required(page):
+                _notify_user(args, f"❌ [{i}/{len(targets)}] 需要登录，终止抓取。")
+                return {
+                    "ok": False,
+                    "login_required": True,
+                    "message": "login required during note scraping",
+                    "collected_count": len(rows),
+                }
+
+            detail = _extract_note_detail_from_current_page(page, note_url)
+
+            if detail.get("login_required"):
+                _notify_user(args, f"❌ [{i}/{len(targets)}] 页面检测需要登录，终止抓取。")
+                return {
+                    "ok": False,
+                    "login_required": True,
+                    "message": "login required during note detail extraction",
+                    "collected_count": len(rows),
+                }
+
+            title = str(detail.get("title") or "").strip()
+            if not title:
+                consecutive_failures += 1
+                _notify_user(args, f"⚠️ [{i}/{len(targets)}] 未能提取到标题，可能页面加载异常。")
+                results.append({"ok": False, "url": note_url, "error": "empty title"})
+                if consecutive_failures >= 5:
+                    _notify_user(args, "🚨 连续 5 个笔记抓取失败，触发熔断机制！")
+                    break
+                continue
+
+            # 去重检查
+            if history_titles is not None and title in history_titles:
+                _notify_user(args, f"⏭️ [{i}/{len(targets)}] 标题重复，跳过: {title[:30]}...")
+                continue
+
+            consecutive_failures = 0
+            rows.append(detail)
+            results.append({"ok": True, "url": note_url, "title": title})
+
+            if history_titles is not None:
+                history_titles.add(title)
+
+            likes = detail.get("likes", 0)
+            collects = detail.get("collect_count", 0)
+            comments = detail.get("comment_count", 0)
+            _notify_user(
+                args,
+                f"✅ [{i}/{len(targets)}] 抓取成功: {title[:30]}... "
+                f"(❤️{likes} ⭐{collects} 💬{comments})",
+            )
+
+        except Exception as e:
+            consecutive_failures += 1
+            _notify_user(args, f"❌ [{i}/{len(targets)}] 发生异常：{str(e)}")
+            results.append({"ok": False, "url": note_url, "error": str(e)})
+            if consecutive_failures >= 5:
+                _notify_user(args, "🚨 连续 5 个笔记抓取失败，触发熔断机制！")
+                break
+
+        # 拟人化：笔记间随机停顿
+        if i < len(targets):
+            pause = random.uniform(2.0, 5.0)
+            logger.debug("笔记间停顿 %.1fs", pause)
+            time.sleep(pause)
+
+    # 写入 CSV
+    csv_path = ""
+    if rows:
+        csv_path = _write_notes_csv(rows, mode="note", profile_id=selected_profile_id, output_csv=args.output_csv)
+        _append_scraped_history(rows)
+        all_csv_paths.append(csv_path)
+
+    success_count = sum(1 for r in results if r.get("ok"))
+    fail_count = len(targets) - success_count
+    summary = (
+        f"📊 小红书笔记直抓任务完成\n\n"
+        f"总笔记数：{len(targets)}\n"
+        f"成功：{success_count} | 失败：{fail_count}\n"
+        f"抓取笔记：{len(rows)} 条\n"
+    )
+    if csv_path:
+        summary += f"CSV 文件：{csv_path}\n"
+    logger.info(summary)
+    _notify_user(args, summary)
+
+    return {
+        "ok": success_count > 0,
+        "mode": "note",
+        "results": results,
+        "rows": rows,
+        "table_file_paths": all_csv_paths,
+        "table_file_path": csv_path,
+        "total_targets": len(targets),
+        "success_count": success_count,
+        "fail_count": fail_count,
+        "collected_count": len(rows),
+        "total_collected": len(rows),
+        "total_scanned": len(targets),
+        "total_clicked": len(targets),
+        "total_dedup": 0,
+    }
+
 
 def main() -> None:
     """CLI 主入口：参数校验、登录检测、抓取执行与结果输出。"""
@@ -2752,42 +2857,63 @@ def main() -> None:
     # 先根据模式推导第一个目标的登录入口，保证登录检测与实际抓取页面一致。
     login_target_url = args.target_url
     if args.mode == "profile" and args.profile_url.strip():
-        # 获取第一个有效 URL 作为检测页
+        # 获取第一个有效 URL 作为检测页（含短链解析）
         urls = re.findall(r"https?://[^\s,]+", args.profile_url)
         if urls:
-            login_target_url = urls[0].strip()
+            login_target_url = _resolve_xhs_short_link(urls[0].strip())
+    elif args.mode == "note" and args.note_url.strip():
+        urls = re.findall(r"https?://[^\s,]+", args.note_url)
+        if urls:
+            login_target_url = _resolve_xhs_short_link(urls[0].strip())
     elif args.mode == "keyword" and args.keyword.strip():
         kws = [k.strip() for k in args.keyword.replace("，", ",").split(",") if k.strip()]
         if kws:
             login_target_url = _build_keyword_search_url(kws[0])
 
-    if args.note_count <= 0:
-        print(json.dumps({"ok": False, "error": "note_count must be > 0"}, ensure_ascii=False, indent=2), flush=True)
+    if args.mode in ("profile", "keyword") and args.note_count <= 0:
+        logger.error(json.dumps({"ok": False, "error": "note_count must be > 0"}, ensure_ascii=False, indent=2))
         return
     if args.mode == "profile" and not args.profile_url.strip():
-        print(json.dumps({"ok": False, "error": "profile mode requires --profile-url"}, ensure_ascii=False, indent=2), flush=True)
+        logger.error(json.dumps({"ok": False, "error": "profile mode requires --profile-url"}, ensure_ascii=False, indent=2))
         return
     if args.mode == "keyword" and not args.keyword.strip():
-        print(json.dumps({"ok": False, "error": "keyword mode requires --keyword"}, ensure_ascii=False, indent=2), flush=True)
+        logger.error(json.dumps({"ok": False, "error": "keyword mode requires --keyword"}, ensure_ascii=False, indent=2))
+        return
+    if args.mode == "note" and not args.note_url.strip():
+        logger.error(json.dumps({"ok": False, "error": "note mode requires --note-url"}, ensure_ascii=False, indent=2))
         return
 
-    cleanup = _cleanup_history_outputs()
-    print(
-        "抓取前清理完成："
-        f"删除历史表格 {cleanup.get('removed_table_files', 0)} 个，"
-        f"删除二维码截图 {cleanup.get('removed_qr_files', 0)} 个。",
-        flush=True,
+    cleanup = cleanup_before_run()
+    logger.info(
+        "抓取前清理完成: 删除历史表格 %d 个, 二维码截图 %d 个, 附件图片 %d 个。",
+        cleanup.get('removed_table_files', 0),
+        cleanup.get('removed_qr_files', 0),
+        cleanup.get('removed_attachment_files', 0),
     )
 
     # 将抓取框架作为登录成功后的回调执行，复用同一浏览器上下文。
     def _after_login(page, context, selected_profile_id: str):
+        # 每次任务执行前清空本地历史去重文件，使得去重仅在单次执行（单/多目标间）有效
+        if HISTORY_FILE.exists():
+            try:
+                HISTORY_FILE.unlink()
+            except Exception:
+                pass
+        
         history_titles = _load_scraped_titles()
         
         # 提取目标队列
-        if args.mode == "profile":
+        if args.mode == "note":
+            targets = re.findall(r"https?://[^\s,]+", args.note_url)
+            targets = [t.strip().rstrip("',\"") for t in targets]
+            targets = [t for t in targets if t]
+            targets = _resolve_target_urls(targets)
+        elif args.mode == "profile":
             targets = re.findall(r"https?://[^\s,]+", args.profile_url)
             targets = [t.strip().rstrip("',\"") for t in targets]
             targets = [t for t in targets if t]
+            # 解析短链接（xhslink.com -> xiaohongshu.com）
+            targets = _resolve_target_urls(targets)
         else:
             targets = [k.strip() for k in args.keyword.replace("，", ",").split(",") if k.strip()]
             
@@ -2798,18 +2924,25 @@ def main() -> None:
         if len(targets) > 10:
             _notify_user(args, f"⚠️ 检测到 {len(targets)} 个目标，超出上限 10 个，将只处理前 10 个。")
             targets = targets[:10]
-            
+
+        # ---- note 模式：直接抓取单篇笔记详情 ----
+        if args.mode == "note":
+            return _run_note_mode(page, context, selected_profile_id, args, targets, history_titles)
+
+        # ---- profile / keyword 模式 ----
         note_count = args.note_count
         if note_count > 200:
             note_count = 200
             
-        _notify_user(args, f"🚀 开始任务，共识别到 {len(targets)} 个目标，将依次抓取（单次最多 {note_count} 条）。")
+        _notify_user(args, f"🚀 共识别到 {len(targets)} 个目标，将依次抓取（单次最多 {note_count} 条）。")
 
         results = []
         consecutive_failures = 0
         total_scanned = 0
+        total_clicked = 0
         total_collected = 0
         total_dedup = 0
+        all_csv_paths = []
         
         for i, target in enumerate(targets, 1):
             _notify_user(args, f"▶️ 正在抓取 [{i}/{len(targets)}]: {target}")
@@ -2832,14 +2965,17 @@ def main() -> None:
                 
                 if res.get("ok"):
                     consecutive_failures = 0
-                    c = res.get('collected_count', 0)
-                    s = res.get('scanned_count', 0)
+                    sc = res.get('scanned_count', 0)
+                    cl = res.get('clicked_count', 0)
+                    co = res.get('collected_count', 0)
                     d = res.get('dedup_skip_count', 0)
-                    total_collected += c
-                    total_scanned += s
+                    total_scanned += sc
+                    total_clicked += cl
+                    total_collected += co
                     total_dedup += d
+                    all_csv_paths.extend([res.get("table_file_path")] if res.get("table_file_path") else [])
                     results.append(res)
-                    _notify_user(args, f"✅ [{i}/{len(targets)}] 抓取完成：扫描 {s} 条，命中 {c} 条，去重跳过 {d} 条。")
+                    _notify_user(args, f"✅ [{i}/{len(targets)}] 抓取完成：扫描 {sc} 条，点击 {cl} 条，命中 {co} 条，去重跳过 {d} 条。")
                 else:
                     consecutive_failures += 1
                     err = res.get("error", res.get("message", "unknown"))
@@ -2856,22 +2992,37 @@ def main() -> None:
             # ---- 拟人化：任务间随机停顿，防止风控 ----
             if i < len(targets):
                 pause = random.uniform(3.0, 8.0)
-                print(f"[humanize] 任务间停顿 {pause:.1f}s", flush=True)
+                logger.debug("任务间停顿 %.1fs", pause)
                 time.sleep(pause)
                 
         success_count = sum(1 for r in results if r.get("ok"))
         fail_count = len(targets) - success_count
         summary = (
-            f"📊 小红书抓取任务完成，数据同步到飞书表格中，请稍等\n\n"
+            f"📊 小红书抓取任务完成\n\n"
             f"总目标数：{len(targets)}\n"
             f"成功：{success_count} | 失败：{fail_count}\n"
             f"累积扫描笔记：{total_scanned} 条\n"
+            f"累积点击笔记：{total_clicked} 条\n"
             f"累积命中笔记：{total_collected} 条\n"
             f"累积去重跳过：{total_dedup} 条\n"
         )
-        _notify_user(args, summary)
-        
-        return {"ok": success_count > 0, "results": results, "table_file_path": results[-1].get("table_file_path") if results else ""}
+        logger.info(summary)
+
+        return {
+            "ok": success_count > 0,
+            "results": results,
+            "table_file_paths": all_csv_paths,
+            "table_file_path": all_csv_paths[-1] if all_csv_paths else "",
+            "total_targets": len(targets),
+            "success_count": success_count,
+            "fail_count": fail_count,
+            "total_scanned": total_scanned,
+            "total_clicked": total_clicked,
+            "total_collected": total_collected,
+            "total_dedup": total_dedup,
+        }
+
+    _notify_user(args, f"🚀 开始抓取任务（模式: {args.mode}）")
 
     result = ensure_login(
         profile_id=args.profile_id,
@@ -2907,7 +3058,7 @@ def main() -> None:
                 result["error"] = scrape_result.get("message", "scrape failed")
                 # 保留 login_required 状态用于错误报告
 
-    print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+    logger.info(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
